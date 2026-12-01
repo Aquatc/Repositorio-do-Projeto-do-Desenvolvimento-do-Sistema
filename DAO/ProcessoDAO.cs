@@ -41,9 +41,11 @@ namespace Biblioteca.DAO
                 Situacao = DAOHelper.GetString(leitor, "situacao_pro")
             };
         }
-  
-    
-    
+
+        internal void Inserir(Processo processo)
+        {
+            throw new NotImplementedException();
+        }
     }
 
 

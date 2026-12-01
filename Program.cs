@@ -1,19 +1,23 @@
-using Biblioteca.DAO;
+using Biblioteca.Configs;
 using Bibloteca.Components;
+using Bibloteca.Configs;
+using Bibloteca.DAO;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddScoped<ProcessoDAO>();
-// Add services to the container.
+
+// Conexão com o MySQL e DAOs
+builder.Services.AddScoped<Conexao>();
+builder.Services.AddScoped<LivroDAO>();
+builder.Services.AddScoped<EmprestimoDAO>();
+
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 

@@ -1,222 +1,64 @@
 ﻿@page "/devolverLivro"
+@rendermode InteractiveServer
+@inject EmprestimoDAO dao
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Devolver Livro — Estante Azul</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<PageTitle>Devolver Livro — Estante Azul</PageTitle>
 
-    <header class="topbar">
-        <a href="/" class="back-link">← Voltar para a Home</a>
-    </header>
+<div class="tema">
+    <div class="crud">
 
-    <main class="detail-wrapper">
-
-        <h2 class="group-title">Selecione o livro que vai devolver</h2>
-
-        <div class="return-page">
-
-            <input type="radio" id="r-capitaes" name="livro-devolver" class="book-radio">
-            <input type="radio" id="r-revolucao" name="livro-devolver" class="book-radio">
-            <input type="radio" id="r-domcasmurro" name="livro-devolver" class="book-radio">
-            <input type="radio" id="r-vidassecas" name="livro-devolver" class="book-radio">
-            <input type="radio" id="r-bisquedoll" name="livro-devolver" class="book-radio">
-            <input type="radio" id="r-apotecaria" name="livro-devolver" class="book-radio">
-            <input type="radio" id="r-tengoku" name="livro-devolver" class="book-radio">
-            <input type="radio" id="r-dragonball" name="livro-devolver" class="book-radio">
-
-            <div class="grid">
-
-                <label for="r-capitaes" class="book">
-                    <div class="cover cover--a"><span class="letter">C</span></div>
-                    <h3>Capitães da Areia</h3>
-                    <p class="sub">Jorge Amado</p>
-                </label>
-
-                <label for="r-revolucao" class="book">
-                    <div class="cover cover--b"><span class="letter">R</span></div>
-                    <h3>A Revolução dos Bichos</h3>
-                    <p class="sub">George Orwell</p>
-                </label>
-
-                <label for="r-domcasmurro" class="book">
-                    <div class="cover cover--g"><span class="letter">D</span></div>
-                    <h3>Dom Casmurro</h3>
-                    <p class="sub">Machado de Assis</p>
-                </label>
-
-                <label for="r-vidassecas" class="book">
-                    <div class="cover cover--h"><span class="letter">V</span></div>
-                    <h3>Vidas Secas</h3>
-                    <p class="sub">Graciliano Ramos</p>
-                </label>
-
-                <label for="r-bisquedoll" class="book">
-                    <div class="cover cover--c"><span class="letter">祐</span></div>
-                    <h3>Sono Bisque Doll wa Koi wo Suru</h3>
-                    <p class="sub">Shinichi Fukuda</p>
-                </label>
-
-                <label for="r-apotecaria" class="book">
-                    <div class="cover cover--d"><span class="letter">薬</span></div>
-                    <h3>Diários de uma Apotecária</h3>
-                    <p class="sub">Natsu Hyuuga</p>
-                </label>
-
-                <label for="r-tengoku" class="book">
-                    <div class="cover cover--e"><span class="letter">天</span></div>
-                    <h3>Tengoku Daimakyou</h3>
-                    <p class="sub">Masakazu Ishiguro</p>
-                </label>
-
-                <label for="r-dragonball" class="book">
-                    <div class="cover cover--f"><span class="letter">悟</span></div>
-                    <h3>Dragon Ball Z</h3>
-                    <p class="sub">Akira Toriyama</p>
-                </label>
-
-            </div>
-
-            <div class="result">
-
-                <div class="detail-card" id="card-capitaes">
-                    <div class="detail-cover cover--a"><span class="letter">C</span></div>
-                    <div class="detail-info">
-                        <span class="badge-genre">Empréstimo #0221</span>
-                        <h1>Capitães da Areia</h1>
-                        <p class="author">Jorge Amado · Leitor: Elizeu</p>
-                        <div class="loan-dates">
-                            <div class="date-item"><span class="date-label">Retirado em</span><span class="date-value">03/07/2026</span></div>
-                            <div class="date-item"><span class="date-label">Prazo</span><span class="date-value">17/07/2026</span></div>
-                            <div class="date-item"><span class="date-label">Hoje</span><span class="date-value">21/07/2026</span></div>
-                        </div>
-                        <div class="detail-meta"><span class="late">Atrasado · 4 dias</span></div>
-                        <button type="button" class="btn-confirm">Confirmar Devolução</button>
-                    </div>
-                </div>
-
-                <div class="detail-card" id="card-revolucao">
-                    <div class="detail-cover cover--b"><span class="letter">R</span></div>
-                    <div class="detail-info">
-                        <span class="badge-genre">Empréstimo #0222</span>
-                        <h1>A Revolução dos Bichos</h1>
-                        <p class="author">George Orwell · Leitor: Elizeu</p>
-                        <div class="loan-dates">
-                            <div class="date-item"><span class="date-label">Retirado em</span><span class="date-value">10/07/2026</span></div>
-                            <div class="date-item"><span class="date-label">Prazo</span><span class="date-value">24/07/2026</span></div>
-                            <div class="date-item"><span class="date-label">Hoje</span><span class="date-value">21/07/2026</span></div>
-                        </div>
-                        <div class="detail-meta"><span class="ok">No prazo · 3 dias restantes</span></div>
-                        <button type="button" class="btn-confirm">Confirmar Devolução</button>
-                    </div>
-                </div>
-
-                <div class="detail-card" id="card-domcasmurro">
-                    <div class="detail-cover cover--g"><span class="letter">D</span></div>
-                    <div class="detail-info">
-                        <span class="badge-genre">Empréstimo #0223</span>
-                        <h1>Dom Casmurro</h1>
-                        <p class="author">Machado de Assis · Leitor: Elizeu</p>
-                        <div class="loan-dates">
-                            <div class="date-item"><span class="date-label">Retirado em</span><span class="date-value">14/07/2026</span></div>
-                            <div class="date-item"><span class="date-label">Prazo</span><span class="date-value">28/07/2026</span></div>
-                            <div class="date-item"><span class="date-label">Hoje</span><span class="date-value">21/07/2026</span></div>
-                        </div>
-                        <div class="detail-meta"><span class="ok">No prazo · 7 dias restantes</span></div>
-                        <button type="button" class="btn-confirm">Confirmar Devolução</button>
-                    </div>
-                </div>
-
-                <div class="detail-card" id="card-vidassecas">
-                    <div class="detail-cover cover--h"><span class="letter">V</span></div>
-                    <div class="detail-info">
-                        <span class="badge-genre">Empréstimo #0224</span>
-                        <h1>Vidas Secas</h1>
-                        <p class="author">Graciliano Ramos · Leitor: Elizeu</p>
-                        <div class="loan-dates">
-                            <div class="date-item"><span class="date-label">Retirado em</span><span class="date-value">01/07/2026</span></div>
-                            <div class="date-item"><span class="date-label">Prazo</span><span class="date-value">15/07/2026</span></div>
-                            <div class="date-item"><span class="date-label">Hoje</span><span class="date-value">21/07/2026</span></div>
-                        </div>
-                        <div class="detail-meta"><span class="late">Atrasado · 6 dias</span></div>
-                        <button type="button" class="btn-confirm">Confirmar Devolução</button>
-                    </div>
-                </div>
-
-                <div class="detail-card" id="card-bisquedoll">
-                    <div class="detail-cover cover--c"><span class="letter">祐</span></div>
-                    <div class="detail-info">
-                        <span class="badge-genre">Empréstimo #0225</span>
-                        <h1>Sono Bisque Doll wa Koi wo Suru</h1>
-                        <p class="author">Shinichi Fukuda · Leitor: Elizeu</p>
-                        <div class="loan-dates">
-                            <div class="date-item"><span class="date-label">Retirado em</span><span class="date-value">16/07/2026</span></div>
-                            <div class="date-item"><span class="date-label">Prazo</span><span class="date-value">30/07/2026</span></div>
-                            <div class="date-item"><span class="date-label">Hoje</span><span class="date-value">21/07/2026</span></div>
-                        </div>
-                        <div class="detail-meta"><span class="ok">No prazo · 9 dias restantes</span></div>
-                        <button type="button" class="btn-confirm">Confirmar Devolução</button>
-                    </div>
-                </div>
-
-                <div class="detail-card" id="card-apotecaria">
-                    <div class="detail-cover cover--d"><span class="letter">薬</span></div>
-                    <div class="detail-info">
-                        <span class="badge-genre">Empréstimo #0226</span>
-                        <h1>Diários de uma Apotecária</h1>
-                        <p class="author">Natsu Hyuuga · Leitor: Elizeu</p>
-                        <div class="loan-dates">
-                            <div class="date-item"><span class="date-label">Retirado em</span><span class="date-value">05/07/2026</span></div>
-                            <div class="date-item"><span class="date-label">Prazo</span><span class="date-value">18/07/2026</span></div>
-                            <div class="date-item"><span class="date-label">Hoje</span><span class="date-value">21/07/2026</span></div>
-                        </div>
-                        <div class="detail-meta"><span class="late">Atrasado · 3 dias</span></div>
-                        <button type="button" class="btn-confirm">Confirmar Devolução</button>
-                    </div>
-                </div>
-
-                <div class="detail-card" id="card-tengoku">
-                    <div class="detail-cover cover--e"><span class="letter">天</span></div>
-                    <div class="detail-info">
-                        <span class="badge-genre">Empréstimo #0227</span>
-                        <h1>Tengoku Daimakyou</h1>
-                        <p class="author">Masakazu Ishiguro · Leitor: Elizeu</p>
-                        <div class="loan-dates">
-                            <div class="date-item"><span class="date-label">Retirado em</span><span class="date-value">12/07/2026</span></div>
-                            <div class="date-item"><span class="date-label">Prazo</span><span class="date-value">26/07/2026</span></div>
-                            <div class="date-item"><span class="date-label">Hoje</span><span class="date-value">21/07/2026</span></div>
-                        </div>
-                        <div class="detail-meta"><span class="ok">No prazo · 5 dias restantes</span></div>
-                        <button type="button" class="btn-confirm">Confirmar Devolução</button>
-                    </div>
-                </div>
-
-                <div class="detail-card" id="card-dragonball">
-                    <div class="detail-cover cover--f"><span class="letter">悟</span></div>
-                    <div class="detail-info">
-                        <span class="badge-genre">Empréstimo #0228</span>
-                        <h1>Dragon Ball Z</h1>
-                        <p class="author">Akira Toriyama · Leitor: Elizeu</p>
-                        <div class="loan-dates">
-                            <div class="date-item"><span class="date-label">Retirado em</span><span class="date-value">08/07/2026</span></div>
-                            <div class="date-item"><span class="date-label">Prazo</span><span class="date-value">22/07/2026</span></div>
-                            <div class="date-item"><span class="date-label">Hoje</span><span class="date-value">21/07/2026</span></div>
-                        </div>
-                        <div class="detail-meta"><span class="ok">No prazo · 1 dia restante</span></div>
-                        <button type="button" class="btn-confirm">Confirmar Devolução</button>
-                    </div>
-                </div>
-
-            </div>
-
+        <div class="crud-header">
+            <h2>Selecione o livro que vai devolver</h2>
+            <a href="/" class="crud-btn crud-btn-light">← Voltar para a Home</a>
         </div>
 
-    </main>
+        @if (emprestimos.Count == 0)
+        {
+            <div class="crud-card">Nenhum empréstimo em aberto.</div>
+        }
 
-</body>
-</html>
+        @foreach (var e in emprestimos)
+        {
+            var dias = e.DataPrazo.HasValue
+                ? (e.DataPrazo.Value.ToDateTime(TimeOnly.MinValue) - DateTime.Today).Days
+                : 0;
 
+            <div class="crud-card emp-card">
+                <div class="emp-info">
+                    <span class="emp-badge">Empréstimo #@e.Id</span>
+                    <h3>@e.LivroTitulo</h3>
+                    <p class="emp-sub">@e.LivroAutor · Leitor: @e.Leitor (matrícula @e.Matricula)</p>
+                    <p class="emp-sub">
+                        Retirado em @e.DataRetirada?.ToString("dd/MM/yyyy") ·
+                        Prazo @e.DataPrazo?.ToString("dd/MM/yyyy")
+                    </p>
+                    @if (dias < 0)
+                    {
+                        <span class="crud-late">Atrasado · @(-dias) dia(s)</span>
+                    }
+                    else
+                    {
+                        <span class="crud-ok">No prazo · @dias dia(s) restantes</span>
+                    }
+                </div>
+                <button type="button" class="crud-btn" @onclick="() => Devolver(e.Id)">Confirmar Devolução</button>
+            </div>
+        }
+
+    </div>
+</div>
+
+@code {
+    private List<Emprestimo> emprestimos = new();
+
+    protected override void OnInitialized()
+    {
+        emprestimos = dao.ListarEmAberto();
+    }
+
+    private void Devolver(int id)
+    {
+        dao.Devolver(id);
+        emprestimos = dao.ListarEmAberto();
+    }
+}

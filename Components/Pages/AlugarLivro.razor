@@ -1,75 +1,106 @@
 ﻿@page "/alugarLivro"
+@rendermode InteractiveServer
+@inject LivroDAO livroDao
+@inject EmprestimoDAO emprestimoDao
+@inject NavigationManager NavigationManager
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alugar Livro</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<PageTitle>Alugar Livro</PageTitle>
 
+<div class="tema">
     <main class="container">
 
         <h2 class="group-title">Alugar Livro</h2>
 
-        <form class="rent-card" onsubmit="return false;">
+        <EditForm Model="emprestimo" OnValidSubmit="Salvar" class="rent-card">
+            <DataAnnotationsValidator />
 
             <div class="field">
                 <label for="livro">Livro</label>
-                <select id="livro" name="livro">
-                    <option value="">Selecione um livro</option>
-                    <option value="capitaes">Capitães da Areia — Jorge Amado</option>
-                    <option value="revolucao">A Revolução dos Bichos — George Orwell</option>
-                    <option value="domcasmurro">Dom Casmurro — Machado de Assis</option>
-                    <option value="vidassecas">Vidas Secas — Graciliano Ramos</option>
-                    <option value="bisquedoll">Sono Bisque Doll wa Koi wo Suru — Shinichi Fukuda</option>
-                    <option value="apotecaria">Diários de uma Apotecária — Natsu Hyuuga</option>
-                    <option value="tengoku">Tengoku Daimakyou — Masakazu Ishiguro</option>
-                    <option value="dragonball">Dragon Ball Z — Akira Toriyama</option>
-                </select>
+                <InputSelect id="livro" @bind-Value="emprestimo.LivroId">
+                    <option value="0">Selecione um livro</option>
+                    @foreach (var l in livros)
+                    {
+                        <option value="@l.Id">@l.Titulo — @l.Autor</option>
+                    }
+                </InputSelect>
+                <ValidationMessage For="() => emprestimo.LivroId" />
             </div>
 
             <div class="field-row">
                 <div class="field">
                     <label for="nome">Nome do leitor</label>
-                    <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo">
+                    <InputText id="nome" placeholder="Digite seu nome completo" @bind-Value="emprestimo.Leitor" />
+                    <ValidationMessage For="() => emprestimo.Leitor" />
                 </div>
 
                 <div class="field">
                     <label for="matricula">Matrícula</label>
-                    <input type="text" id="matricula" name="matricula" placeholder="Nº de matrícula">
+                    <InputText id="matricula" placeholder="Nº de matrícula" @bind-Value="emprestimo.Matricula" />
+                    <ValidationMessage For="() => emprestimo.Matricula" />
                 </div>
             </div>
 
             <div class="field-row">
                 <div class="field">
                     <label for="retirada">Data de retirada</label>
-                    <input type="date" id="retirada" name="retirada">
+                    <InputDate id="retirada" @bind-Value="emprestimo.DataRetirada" />
+                    <ValidationMessage For="() => emprestimo.DataRetirada" />
                 </div>
 
                 <div class="field">
                     <label for="devolucao">Data de devolução</label>
-                    <input type="date" id="devolucao" name="devolucao">
+                    <InputDate id="devolucao" @bind-Value="emprestimo.DataPrazo" />
+                    <ValidationMessage For="() => emprestimo.DataPrazo" />
                 </div>
             </div>
 
             <div class="field">
                 <label for="obs">Observações</label>
-                <textarea id="obs" name="obs" rows="3" placeholder="Alguma observação sobre o empréstimo (opcional)"></textarea>
+                <InputTextArea id="obs" rows="3" placeholder="Alguma observação sobre o empréstimo (opcional)" @bind-Value="emprestimo.Observacao" />
+                <ValidationMessage For="() => emprestimo.Observacao" />
             </div>
 
-            <div class="status-preview">
-                <span class="ok">Disponível para retirada</span>
-            </div>
+            @if (!string.IsNullOrEmpty(erro))
+            {
+                <div class="validation-message">@erro</div>
+            }
 
             <button type="submit" class="btn-confirm">Confirmar Aluguel</button>
-
-        </form>
+            <a href="/" class="crud-link">← Voltar para a Home</a>
+        </EditForm>
 
     </main>
+</div>
 
-</body>
-</html>
+@code {
+    private Emprestimo emprestimo = new();
+    private List<Livro> livros = new();
+    private string erro = string.Empty;
 
+    protected override void OnInitialized()
+    {
+        livros = livroDao.ListarDisponiveis();
+        emprestimo.DataRetirada = DateOnly.FromDateTime(DateTime.Today);
+        emprestimo.DataPrazo = DateOnly.FromDateTime(DateTime.Today.AddDays(14));
+    }
+
+    private void Salvar()
+    {
+        if (emprestimo.DataPrazo < emprestimo.DataRetirada)
+        {
+            erro = "A data de devolução não pode ser anterior à data de retirada.";
+            return;
+        }
+
+        try
+        {
+            emprestimoDao.Inserir(emprestimo);
+            NavigationManager.NavigateTo("/devolverLivro");
+        }
+        catch (InvalidOperationException ex)
+        {
+            erro = ex.Message;
+            livros = livroDao.ListarDisponiveis();
+        }
+    }
+}

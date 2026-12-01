@@ -1,0 +1,120 @@
+﻿@page "/livros/cadastro"
+@page "/livros/editar/{Id:int}"
+@rendermode InteractiveServer
+@inject LivroDAO dao
+@inject NavigationManager NavigationManager
+
+<PageTitle>@Titulo - Biblioteca</PageTitle>
+
+<div class="tema">
+    <div class="crud">
+
+        <div class="crud-header">
+            <h2>@Titulo</h2>
+        </div>
+
+        @if (Id.HasValue && !livroEncontrado)
+        {
+            <div class="crud-alert crud-alert-warning">
+                Livro não encontrado.
+                <a href="/livros" class="crud-link">Voltar para a lista</a>
+            </div>
+        }
+        else
+        {
+            <div class="crud-card">
+                <EditForm Model="livro" OnValidSubmit="Salvar" class="crud-form">
+                    <DataAnnotationsValidator />
+                    <ValidationSummary class="crud-alert crud-alert-danger" />
+
+                    <div class="crud-row">
+                        <div class="crud-field">
+                            <label for="titulo">Título</label>
+                            <InputText id="titulo" @bind-Value="livro.Titulo" />
+                            <ValidationMessage For="() => livro.Titulo" />
+                        </div>
+                        <div class="crud-field">
+                            <label for="autor">Autor</label>
+                            <InputText id="autor" @bind-Value="livro.Autor" />
+                            <ValidationMessage For="() => livro.Autor" />
+                        </div>
+                    </div>
+
+                    <div class="crud-row">
+                        <div class="crud-field">
+                            <label for="data">Data de publicação</label>
+                            <InputDate id="data" @bind-Value="livro.DataPublicacao" />
+                            <ValidationMessage For="() => livro.DataPublicacao" />
+                        </div>
+                        <div class="crud-field">
+                            <label for="genero">Gênero</label>
+                            <InputText id="genero" @bind-Value="livro.Genero" />
+                            <ValidationMessage For="() => livro.Genero" />
+                        </div>
+                        <div class="crud-field">
+                            <label for="disponivel">Disponível</label>
+                            <InputSelect id="disponivel" @bind-Value="livro.Disponivel">
+                                <option value="true">Sim</option>
+                                <option value="false">Não</option>
+                            </InputSelect>
+                        </div>
+                    </div>
+
+                    <div class="crud-field">
+                        <label for="descricao">Descrição</label>
+                        <InputTextArea id="descricao" rows="4" @bind-Value="livro.Descricao" />
+                        <ValidationMessage For="() => livro.Descricao" />
+                    </div>
+
+                    <div class="crud-actions">
+                        <button type="submit" class="crud-btn">@(Id.HasValue ? "Atualizar" : "Salvar")</button>
+                        <a href="/livros" class="crud-btn crud-btn-light">Cancelar</a>
+                    </div>
+                </EditForm>
+            </div>
+        }
+
+    </div>
+</div>
+
+@code {
+    private Livro livro = new();
+    private bool livroEncontrado = true;
+
+    [Parameter]
+    public int? Id { get; set; }
+
+    private string Titulo => Id.HasValue ? "Editar Livro" : "Cadastro de Livro";
+
+    protected override void OnParametersSet()
+    {
+        if (!Id.HasValue)
+        {
+            livro = new Livro();
+            livroEncontrado = true;
+            return;
+        }
+
+        var livroCarregado = dao.ObterPorId(Id.Value);
+        livroEncontrado = livroCarregado is not null;
+
+        if (livroCarregado is not null)
+        {
+            livro = livroCarregado;
+        }
+    }
+
+    private void Salvar()
+    {
+        if (Id.HasValue)
+        {
+            dao.Atualizar(livro);
+        }
+        else
+        {
+            dao.Inserir(livro);
+        }
+
+        NavigationManager.NavigateTo("/livros");
+    }
+}

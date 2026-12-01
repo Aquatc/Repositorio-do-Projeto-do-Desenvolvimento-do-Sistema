@@ -29,17 +29,252 @@ h1:focus {
 }
 
 body {
-
     background: rgb(19,42,28);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
-    min-height:100vh;
+/* ===== Telas de Livros / Aluguel / Devolução ===== */
+.tema {
+    --azul: #2E6FE0;
+    --azul-escuro: #1B3A6B;
+    --fundo: #0B0F18;
+    --card-texto: #F5F8FF;
+    --cinza: rgba(255,255,255,0.45);
+    --card-fundo: #131A2A;
+    width: 100%;
+    min-height: 100vh;
+    align-self: stretch;
+    background: var(--fundo);
+    color: var(--card-texto);
+    font-family: Arial, Helvetica, sans-serif;
+}
 
-    margin:0;
+    .tema * {
+        box-sizing: border-box;
+    }
 
-    display:flex;
+.crud {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+}
 
-    justify-content:center;
+.crud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
 
-    align-items:center;
+    .crud-header h2 {
+        margin: 0;
+        font-size: 1.3rem;
+        padding-left: 12px;
+        border-left: 4px solid var(--azul);
+    }
 
+.crud-card {
+    background: var(--card-fundo);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 16px;
+}
+
+.crud-scroll {
+    overflow-x: auto;
+}
+
+.crud-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.crud-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+    .crud-table th, .crud-table td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .crud-table th {
+        color: var(--cinza);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+    }
+
+.crud-btn {
+    display: inline-block;
+    background: var(--azul);
+    color: var(--card-texto);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+    .crud-btn:hover {
+        background: #2560C7;
+        color: var(--card-texto);
+    }
+
+.crud-btn-light {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+    .crud-btn-light:hover {
+        background: rgba(255,255,255,0.08);
+    }
+
+.crud-btn-danger {
+    background: #C0392B;
+}
+
+    .crud-btn-danger:hover {
+        background: #A93226;
+    }
+
+.crud-link {
+    color: #6FA3E0;
+    text-decoration: none;
+    margin-right: 12px;
+    font-size: 0.85rem;
+}
+
+    .crud-link:hover {
+        text-decoration: underline;
+    }
+
+.crud-link-danger {
+    color: #E57373;
+}
+
+.crud-ok {
+    color: #6FCF7E;
+    font-weight: 600;
+}
+
+.crud-late {
+    color: #F0A860;
+    font-weight: 600;
+}
+
+.crud-alert {
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+}
+
+.crud-alert-danger {
+    background: rgba(192,57,43,0.2);
+    border: 1px solid rgba(192,57,43,0.5);
+}
+
+.crud-alert-warning {
+    background: rgba(240,168,96,0.15);
+    border: 1px solid rgba(240,168,96,0.5);
+}
+
+.crud-alert ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.crud-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.crud-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.crud-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 200px;
+}
+
+    .crud-field label {
+        font-size: 0.8rem;
+        color: var(--cinza);
+        font-weight: 600;
+    }
+
+    .crud-field input, .crud-field select, .crud-field textarea {
+        background: #171F30;
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 6px;
+        padding: 10px 12px;
+        color: var(--card-texto);
+        font-family: inherit;
+        font-size: 0.9rem;
+    }
+
+.crud-dl {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 8px 16px;
+    margin: 0 0 20px;
+}
+
+    .crud-dl dt {
+        color: var(--cinza);
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .crud-dl dd {
+        margin: 0;
+    }
+
+.emp-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.emp-info h3 {
+    margin: 6px 0 4px;
+    font-size: 1.1rem;
+}
+
+.emp-sub {
+    margin: 2px 0;
+    font-size: 0.85rem;
+    color: var(--cinza);
+}
+
+.emp-badge {
+    display: inline-block;
+    background: #171F30;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--cinza);
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
 }
