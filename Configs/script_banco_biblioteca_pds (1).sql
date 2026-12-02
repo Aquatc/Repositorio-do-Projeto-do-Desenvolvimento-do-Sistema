@@ -1,8 +1,4 @@
-
-
 create database biblioteca_pds
-    character set utf8mb4
-    collate utf8mb4_unicode_ci;
 
 use biblioteca_pds;
 
